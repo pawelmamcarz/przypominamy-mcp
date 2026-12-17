@@ -1,7 +1,7 @@
 {
   "name": "przypominamy",
-  "version": "1.4.1",
-  "description": "Polish SMS and voice gateway via hosted MCP (przypominamy.com).",
+  "version": "1.5.0",
+  "description": "Preview appointment reminders with calendar links, send SMS, MMS and voice messages, and check delivery in Poland.",
   "mcpServers": {
     "przypominamy": {
       "httpUrl": "https://mcp.przypominamy.com/mcp",

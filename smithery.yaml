@@ -2,12 +2,11 @@
 name: przypominamy/sms
 displayName: Przypominamy.com SMS
 description: >
-  Hosted Polish SMS and voice MCP for AI agents. Send SMS and TTS, schedule
-  messages, manage contacts, groups and opt-outs, look up numbers (HLR), and
-  read delivery reports. Streamable HTTP at https://mcp.przypominamy.com/mcp.
-  Prepaid API key from https://app.przypominamy.com/keys. Sending tools require
-  explicit user confirmation and spend real balance.
-version: 1.4.1
+  Preview appointment reminders with calendar links, schedule SMS, MMS or voice
+  messages and check delivery. For email reminders, enable email on your account.
+  Use pricing or count_sms_parts without a key. Configure client approvals for sends.
+  Streamable HTTP at https://mcp.przypominamy.com/mcp.
+version: 1.5.0
 license: MIT
 homepage: https://przypominamy.com/mcp
 repository: https://github.com/pawelmamcarz/przypominamy-mcp
@@ -22,6 +21,8 @@ tags:
   - voice
   - tts
   - mcp
+  - reminders
+  - mms
   - otp
   - notifications
 startCommand:

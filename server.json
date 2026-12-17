@@ -2,18 +2,20 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pawelmamcarz/przypominamy",
   "title": "Przypominamy.com SMS",
-  "description": "Polish SMS & voice gateway for AI agents: send SMS/TTS, pricing, buy credits, contacts, reports.",
+  "description": "Polish SMS, MMS and voice. Preview appointment reminders, schedule sends and check delivery.",
   "websiteUrl": "https://przypominamy.com/mcp",
   "repository": {
     "url": "https://github.com/pawelmamcarz/przypominamy-mcp",
     "source": "github"
   },
-  "version": "1.4.1",
+  "version": "1.5.0",
   "icons": [
     {
       "src": "https://przypominamy.com/favicon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
@@ -23,7 +25,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <API key from https://app.przypominamy.com/keys>",
+          "description": "Bearer <API key from https://app.przypominamy.com/keys>. No key for pricing and count_sms_parts.",
           "isRequired": true,
           "isSecret": true
         }

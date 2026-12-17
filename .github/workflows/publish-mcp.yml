@@ -1,27 +1,43 @@
 name: Publish to MCP Registry
-
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: mcp-registry
   cancel-in-progress: false
 
 jobs:
   publish:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
     runs-on: [self-hosted, Linux, X64, bielik]
     timeout-minutes: 10
     permissions:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v5
-      - name: Install mcp-publisher
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test release and check hosted server
+        run: npm test && npm run smoke
+      - name: Check manifest and publish with GitHub OIDC
+        env:
+          PUBLISHER_VERSION: v1.8.34
+          PUBLISHER_SHA256: 30151c42b54148b753b35822aad96b3c408455adbd253a88a41acf94b00a8692
         run: |
-          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
-      - name: Authenticate to MCP Registry
-        run: ./mcp-publisher login github-oidc
-      - name: Publish server to MCP Registry
-        run: ./mcp-publisher publish
+          set -euo pipefail
+          export HOME="$(mktemp -d "$RUNNER_TEMP/mcp.XXXXXXXX")"
+          cp server.json "$HOME/"
+          cd "$HOME"
+          curl -fsSL --retry 3 "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz" -o publisher.tgz
+          echo "$PUBLISHER_SHA256  publisher.tgz" | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
